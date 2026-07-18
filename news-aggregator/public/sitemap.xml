@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://newsreader.example.com/</loc></url>
+  <url><loc>https://newsreader.example.com/latest</loc></url>
+  <url><loc>https://newsreader.example.com/trending</loc></url>
+  <url><loc>https://newsreader.example.com/search</loc></url>
+  <url><loc>https://newsreader.example.com/about</loc></url>
+  <url><loc>https://newsreader.example.com/contact</loc></url>
+  <url><loc>https://newsreader.example.com/privacy-policy</loc></url>
+  <url><loc>https://newsreader.example.com/terms</loc></url>
+</urlset>

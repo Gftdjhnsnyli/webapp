@@ -1,0 +1,44 @@
+[
+  {
+    "id": "cc38572e-86d7-4bd2-acf6-231a0c6d66ea",
+    "name": "Technology",
+    "slug": "technology",
+    "active": true,
+    "createdAt": "2026-07-17T22:38:05.488Z"
+  },
+  {
+    "id": "b27b473a-3064-4a89-a71b-775f7e9b9d2a",
+    "name": "Business",
+    "slug": "business",
+    "active": true,
+    "createdAt": "2026-07-17T22:38:05.488Z"
+  },
+  {
+    "id": "8cf084e4-fe17-4a78-8d2b-c71917fc0899",
+    "name": "Science",
+    "slug": "science",
+    "active": true,
+    "createdAt": "2026-07-17T22:38:05.488Z"
+  },
+  {
+    "id": "f8b90d71-46f2-4786-9c9d-bed2e8232285",
+    "name": "Sports",
+    "slug": "sports",
+    "active": true,
+    "createdAt": "2026-07-17T22:38:05.488Z"
+  },
+  {
+    "id": "407d0a94-d6b2-4f9b-bb0c-7012995e0a6f",
+    "name": "Health",
+    "slug": "health",
+    "active": true,
+    "createdAt": "2026-07-17T22:38:05.488Z"
+  },
+  {
+    "id": "096468ca-fb19-4c55-b9ac-e05a5f31ecf2",
+    "name": "World",
+    "slug": "world",
+    "active": true,
+    "createdAt": "2026-07-17T22:38:05.489Z"
+  }
+]

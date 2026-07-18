@@ -1,0 +1,44 @@
+type User @table {
+  username: String!
+  email: String!
+  avatarUrl: String
+  bio: String
+}
+
+type Author @table {
+  name: String!
+  bio: String
+  socialHandle: String
+}
+
+type Article @table {
+  title: String!
+  content: String!
+  publishedAt: Timestamp!
+  summary: String
+  imageUrl: String
+  author: Author
+  category: Category
+}
+
+type Category @table {
+  name: String!
+}
+
+type Bookmark @table {
+  createdAt: Timestamp!
+  user: User!
+  article: Article!
+}
+
+type Comment @table {
+  text: String!
+  createdAt: Timestamp!
+  user: User!
+  article: Article!
+}
+
+type UserTopicPreference @table(key: ["user", "category"]) {
+  user: User!
+  category: Category!
+}
