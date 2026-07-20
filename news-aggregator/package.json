@@ -12,7 +12,8 @@
     "firebase:build": "npm run build",
     "firebase:deploy": "npm run build && firebase deploy",
     "firebase:deploy:hosting": "npm run build && firebase deploy --only hosting",
-    "preview": "vite preview"
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",
@@ -25,8 +26,10 @@
     "vite": "^6.0.5"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.45.1",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.17",
+    "wrangler": "^4.112.0"
   }
 }
