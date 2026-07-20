@@ -12,6 +12,7 @@ export function AuthProvider({ children }) {
     }
   });
   const [token, setToken] = useState(() => localStorage.getItem('newsreader.token'));
+  const [guest, setGuest] = useState(() => localStorage.getItem('newsreader.guest') === 'true');
   const [checking, setChecking] = useState(Boolean(token));
 
   useEffect(() => {
@@ -37,8 +38,10 @@ export function AuthProvider({ children }) {
     const data = await apiRequest(path, { method: 'POST', body });
     setToken(data.token);
     setUser(data.user);
+    setGuest(false);
     localStorage.setItem('newsreader.token', data.token);
     localStorage.setItem('newsreader.user', JSON.stringify(data.user));
+    localStorage.removeItem('newsreader.guest');
     return data.user;
   }
 
@@ -53,11 +56,28 @@ export function AuthProvider({ children }) {
   function logout() {
     setToken(null);
     setUser(null);
+    setGuest(false);
     localStorage.removeItem('newsreader.token');
     localStorage.removeItem('newsreader.user');
+    localStorage.removeItem('newsreader.guest');
   }
 
-  return <AuthContext.Provider value={{ user, token, checking, login, register, logout }}>{children}</AuthContext.Provider>;
+  function continueAsGuest() {
+    setToken(null);
+    setUser(null);
+    setGuest(true);
+    setChecking(false);
+    localStorage.removeItem('newsreader.token');
+    localStorage.removeItem('newsreader.user');
+    localStorage.setItem('newsreader.guest', 'true');
+  }
+
+  function updateUser(nextUser) {
+    setUser(nextUser);
+    localStorage.setItem('newsreader.user', JSON.stringify(nextUser));
+  }
+
+  return <AuthContext.Provider value={{ user, token, guest, checking, login, register, logout, continueAsGuest, updateUser }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

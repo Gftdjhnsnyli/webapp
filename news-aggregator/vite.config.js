@@ -5,12 +5,12 @@ export default defineConfig({
   plugins: [react({ include: /\.[jt]sx?$/ })],
   server: {
     proxy: {
-      '/api': 'http://localhost:4000',
+      '/api': 'http://localhost:8787',
     },
   },
   preview: {
     proxy: {
-      '/api': 'http://localhost:4000',
+      '/api': 'http://localhost:8787',
     },
   },
 });

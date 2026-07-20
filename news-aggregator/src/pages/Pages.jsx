@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Bookmark, CheckCircle2, Clock3, ExternalLink, FileText, Mail, Search, ShieldAlert, Sparkles, TrendingUp } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, Clock3, ExternalLink, FileText, Mail, Search, ShieldAlert, Sparkles, TrendingUp } from 'lucide-react';
 import ArticleReader from '../components/ArticleReader';
 import BreakingTicker from '../components/BreakingTicker';
 import NewsCard from '../components/NewsCard';
@@ -62,8 +62,37 @@ export function ArticlePage() {
   return <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8"><Link to="-1" onClick={(event) => { event.preventDefault(); window.history.back(); }} className="inline-flex items-center gap-2 text-sm font-bold text-cyan-700 dark:text-cyan-300"><ArrowLeft size={16} /> Back</Link><article className="mt-8"><p className="text-xs font-black uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-400">{article.source?.name || 'NewsReader'}</p><h1 className="mt-3 text-4xl font-black leading-tight tracking-tight dark:text-white sm:text-6xl">{article.title}</h1><div className="mt-4 flex gap-3 text-sm font-semibold text-slate-500"><span>{article.author || 'Staff reporter'}</span><span>/</span><time>{new Date(article.publishedAt || Date.now()).toLocaleString()}</time><span>/</span><span><Clock3 className="inline" size={14} /> 4 min read</span></div>{article.image && <img src={article.image} alt="" className="mt-8 max-h-[520px] w-full rounded-3xl object-cover" />}<p className="mt-8 border-l-4 border-cyan-500 pl-5 text-xl font-semibold leading-9 text-slate-700 dark:text-slate-300">{article.description}</p><div className="mt-8 space-y-6 text-lg leading-9 text-slate-700 dark:text-slate-300">{(article.content || article.description || 'No full article body is available.').split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph.replace(/\s*\[\+?\d+ chars\]\s*$/i, '')}</p>)}</div><div className="mt-10 flex flex-wrap gap-3"><a href={article.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white dark:bg-cyan-500 dark:text-slate-950">Read Original Article <ExternalLink size={16} /></a><ShareMenu article={article} /></div><CommentsSection slug={slug} article={article} /></article></main>;
 }
 
-export function LoginPage() { return <AuthPage mode="login" />; }
+export function LoginPage() { return <GuestLoginPage />; }
 export function RegisterPage() { return <AuthPage mode="register" />; }
+
+function GuestLoginPage() {
+  const navigate = useNavigate();
+  const { login, continueAsGuest } = useAuth();
+  const [form, setForm] = useState({ email: '', password: '' });
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  async function submit(event) {
+    event.preventDefault();
+    setLoading(true);
+    setError('');
+    try {
+      await login(form.email, form.password);
+      navigate('/profile');
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function enterGuestMode() {
+    continueAsGuest();
+    navigate('/');
+  }
+
+  return <main className="flex min-h-[70vh] items-center justify-center px-4 py-12"><section className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 shadow-card dark:border-slate-800 dark:bg-slate-900 sm:p-9"><p className="text-xs font-black uppercase tracking-widest text-cyan-700 dark:text-cyan-300">NewsReader account</p><h1 className="mt-2 text-3xl font-black dark:text-white">Welcome back.</h1><p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">Sign in to access your saved stories and history.</p><form onSubmit={submit} className="mt-8 space-y-4"><label className="block text-sm font-bold dark:text-white">Email<input required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:ring-2 focus:ring-cyan-500 dark:border-slate-700 dark:bg-slate-950" /></label><label className="block text-sm font-bold dark:text-white">Password<input required minLength={8} type="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:ring-2 focus:ring-cyan-500 dark:border-slate-700 dark:bg-slate-950" /></label><Link to="/forgot-password" className="block text-right text-sm font-bold text-cyan-700 dark:text-cyan-300">Forgot password?</Link>{error && <p className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-300">{error}</p>}<button disabled={loading} className="w-full rounded-xl bg-ink px-4 py-3 font-bold text-white disabled:opacity-60 dark:bg-cyan-500 dark:text-slate-950">{loading ? 'Signing in...' : 'Sign in'}</button></form><div className="my-6 flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400"><span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />or<span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" /></div><button type="button" onClick={enterGuestMode} className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-700 transition hover:border-cyan-500 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-200 dark:hover:border-cyan-400 dark:hover:text-cyan-300">Continue as guest <ArrowRight size={16} /></button><p className="mt-3 text-center text-xs leading-5 text-slate-400">Browse headlines and read articles without an account. Sign in when you want to save stories or manage your profile.</p><p className="mt-6 text-center text-sm text-slate-500">New to NewsReader? <Link to="/register" className="font-bold text-cyan-700 dark:text-cyan-300">Create an account</Link></p></section></main>;
+}
 
 function AuthPage({ mode }) {
   const isRegister = mode === 'register';

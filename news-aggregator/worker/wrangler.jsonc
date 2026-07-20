@@ -1,0 +1,24 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "newsreader-api",
+  "compatibility_date": "2024-11-01",
+  "main": "src/index.js",
+  "vars": {
+    "NODE_ENV": "production",
+    "JWT_EXPIRES_IN": "7d"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "NEWSREADER_KV",
+      "id": "9255c074966b421bb82a4c9d436c8b62"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "NEWSREADER_DB",
+      "database_name": "newsreader-db",
+      "database_id": "82c2a9e6-31e8-4871-8f54-76b675c3247f"
+    }
+  ]
+}
